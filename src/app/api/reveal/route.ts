@@ -20,6 +20,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(result);
   } catch (err) {
     console.error("Reveal error:", err);
-    return NextResponse.json({ error: "Error consultando el Santa Secreto." }, { status: 500 });
+    const detail = err instanceof Error ? err.message : String(err);
+    return NextResponse.json(
+      { error: `Error consultando el Santa Secreto: ${detail}` },
+      { status: 500 }
+    );
   }
 }
