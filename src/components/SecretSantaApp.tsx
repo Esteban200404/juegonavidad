@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import confetti from "canvas-confetti";
 import {
   Gift,
-  KeyRound,
   Sparkles,
   Trophy,
   Gamepad2,
@@ -166,8 +165,24 @@ export default function SecretSantaApp() {
         {!session ? (
           <div className="space-y-6">
             <section className="glass-card rounded-3xl p-6 sm:p-8 text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-amber-500 shadow-lg shadow-red-600/30 animate-float-slow">
-                <KeyRound className="h-8 w-8 text-white" />
+              <div className="relative mx-auto mb-5 flex h-28 w-28 items-center justify-center">
+                <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-red-600/50 via-amber-400/40 to-emerald-500/50 blur-xl animate-pulse" />
+                <span className="pointer-events-none absolute -top-2 -right-1 z-20 text-lg animate-sparkle-pop">
+                  ✨
+                </span>
+                <span
+                  className="pointer-events-none absolute -bottom-1 -left-2 z-20 text-base animate-sparkle-pop"
+                  style={{ animationDelay: "0.8s" }}
+                >
+                  🎄
+                </span>
+                <div className="relative z-10 h-28 w-28 overflow-hidden rounded-3xl border-2 border-amber-300/70 bg-slate-900 shadow-2xl shadow-red-600/40 animate-grinch-gif transition hover:scale-110">
+                  <img
+                    src="/grinch-gift.jpg"
+                    alt="Grinch navideño saliendo de un regalo"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
               </div>
 
               <h2 className="font-festive text-3xl text-amber-200 mb-1">

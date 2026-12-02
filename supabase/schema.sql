@@ -14,9 +14,11 @@ create table if not exists public.participants (
   created_at timestamptz not null default now()
 );
 
--- Seguridad: activar RLS y NO permitir lectura directa desde anon
--- (todas las consultas se hacen desde las API Routes de Next.js con service_role)
+-- Seguridad: activar RLS y dar permisos solo a service_role (backend de Next.js)
 alter table public.participants enable row level security;
+grant usage on schema public to service_role;
+grant all on table public.participants to service_role;
+grant usage, select on sequence public.participants_id_seq to service_role;
 
 -- Insertar los 12 participantes con sus códigos únicos y asignaciones
 insert into public.participants (name, secret_code, assigned_to) values

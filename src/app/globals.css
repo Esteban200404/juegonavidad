@@ -32,12 +32,33 @@
   50% { opacity: 0.45; filter: brightness(0.7); }
 }
 
+@keyframes grinch-gif {
+  0%, 100% { transform: translateY(0px) rotate(-3deg) scale(1); }
+  20% { transform: translateY(-7px) rotate(4deg) scale(1.06); }
+  40% { transform: translateY(-2px) rotate(-4deg) scale(1.03); }
+  60% { transform: translateY(-9px) rotate(3deg) scale(1.08); }
+  80% { transform: translateY(-3px) rotate(-2deg) scale(1.02); }
+}
+
+@keyframes sparkle-pop {
+  0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(20deg); }
+}
+
 .animate-gift-wiggle {
   animation: gift-wiggle 2.2s ease-in-out infinite;
 }
 
 .animate-float-slow {
   animation: float-slow 3.5s ease-in-out infinite;
+}
+
+.animate-grinch-gif {
+  animation: grinch-gif 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.animate-sparkle-pop {
+  animation: sparkle-pop 1.6s ease-in-out infinite;
 }
 
 .glass-card {
