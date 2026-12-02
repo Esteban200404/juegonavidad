@@ -34,13 +34,22 @@ if (!globalForDemo.__navidadDemoStore) {
 }
 
 function getSupabase(): SupabaseClient | null {
-  const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim();
+  const rawUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim();
   const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || "").trim();
-  if (!url || !key) return null;
-  if (!url.startsWith("http://") && !url.startsWith("https://")) {
-    throw new Error("SUPABASE_URL inválida: debe empezar con https:// (usa la Project URL de Settings > API, no la de Postgres).");
+  if (!rawUrl || !key) return null;
+
+  let origin: string;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      throw new Error("invalid protocol");
+    }
+    origin = parsed.origin;
+  } catch {
+    throw new Error("SUPABASE_URL inválida: debe ser https://<tu-proyecto>.supabase.co");
   }
-  return createClient(url, key, {
+
+  return createClient(origin, key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }
