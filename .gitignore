@@ -1,0 +1,23 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+/build
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Local private files (Excel con teléfonos y perfil de WhatsApp)
+Navidad.xlsx
+~$Navidad.xlsx
+whatsapp_profile/
+__pycache__/
+*.pyc
+.DS_Store
+.vercel
